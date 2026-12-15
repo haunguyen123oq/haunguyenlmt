@@ -85,7 +85,13 @@ stars.forEach((star)=>{
 });
 
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function headers(extra={}){return {'apikey':SUPABASE_KEY,'Authorization':`Bearer ${SUPABASE_KEY}`,'Content-Type':'application/json',...extra};}
+function headers(extra={}){
+  return {
+    'apikey':SUPABASE_KEY,
+    'Content-Type':'application/json',
+    ...extra
+  };
+}
 async function loadReviews(){
  const box=document.getElementById('reviews');
  if(SUPABASE_KEY.includes('DAN_PUBLIC')){box.innerHTML='<div class="empty">Để bật đánh giá công khai, hãy thêm public anon key của Supabase vào cấu hình trong file.</div>';return;}
