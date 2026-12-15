@@ -125,7 +125,12 @@ document.getElementById('reviewForm').addEventListener('submit',async e=>{
  if(!rating){hint.textContent='Vui lòng chọn số sao trước khi gửi.';return;}if(!comment){hint.textContent='Bạn hãy nhập bình luận nhé.';return;}
  if(SUPABASE_KEY.includes('DAN_PUBLIC')){hint.textContent='Cần thêm public anon key Supabase để gửi đánh giá công khai.';return;}
  const btn=e.currentTarget.querySelector('.submit');btn.disabled=true;btn.textContent='Đang gửi...';
- try{const res=await fetch(API,{method:'POST',headers:headers({'Prefer':'return=representation'}),body:JSON.stringify({username,rating,comment})});if(!res.ok)throw Error(await res.text());e.currentTarget.reset();rating=0;stars.forEach(s=>{s.setAttribute('aria-pressed','false');s.classList.remove('selected','just-selected');});hint.textContent='Đánh giá đã được gửi thành công! Cảm ơn bạn ♡';await loadReviews();}
+ try{const res=await fetch(API,{method:'POST',headers:headers({'Prefer':'return=representation'}),body:JSON.stringify({
+  username,
+  rating,
+  comment,
+  device_id:getDeviceId()
+});if(!res.ok)throw Error(await res.text());e.currentTarget.reset();rating=0;stars.forEach(s=>{s.setAttribute('aria-pressed','false');s.classList.remove('selected','just-selected');});hint.textContent='Đánh giá đã được gửi thành công! Cảm ơn bạn ♡';await loadReviews();}
  catch(err){hint.textContent='Gửi chưa thành công. Kiểm tra cấu hình Supabase nhé.';console.error(err);}
  finally{btn.disabled=false;btn.textContent='Gửi đánh giá ✦';}
 });
