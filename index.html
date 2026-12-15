@@ -64,6 +64,19 @@ const SUPABASE_URL='https://hvhdehdmmnjzotdesykz.supabase.co';
 const SUPABASE_KEY='sb_publishable_QkcoAL3DC4YVUNCoRPOHtw_9aqm9PmC';
 const API=`${SUPABASE_URL}/rest/v1/reviews`;
 let rating=0,reviews=[];
+
+const DEVICE_KEY='locket_gold_review_device_id';
+
+function getDeviceId(){
+  let id=localStorage.getItem(DEVICE_KEY);
+
+  if(!id){
+    id=crypto.randomUUID();
+    localStorage.setItem(DEVICE_KEY,id);
+  }
+
+  return id;
+}
 const stars=Array.from(document.querySelectorAll('button.star'));
 const hint=document.getElementById('hint');
 
