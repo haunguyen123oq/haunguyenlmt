@@ -131,7 +131,19 @@ document.getElementById('reviewForm').addEventListener('submit',async e=>{
   comment,
   device_id:getDeviceId()
 });if(!res.ok)throw Error(await res.text());e.currentTarget.reset();rating=0;stars.forEach(s=>{s.setAttribute('aria-pressed','false');s.classList.remove('selected','just-selected');});hint.textContent='Đánh giá đã được gửi thành công! Cảm ơn bạn ♡';await loadReviews();}
- catch(err){hint.textContent='Gửi chưa thành công. Kiểm tra cấu hình Supabase nhé.';console.error(err);}
+ catch(err){
+  const message=String(err.message||err);
+
+  if(message.includes('23505') ||
+     message.includes('duplicate key') ||
+     message.includes('409')){
+    hint.textContent='Thiết bị này đã gửi đánh giá rồi!';
+  }else{
+    hint.textContent='Gửi chưa thành công. Vui lòng thử lại.';
+  }
+
+  console.error(err);
+}
  finally{btn.disabled=false;btn.textContent='Gửi đánh giá ✦';}
 });
 loadReviews();
